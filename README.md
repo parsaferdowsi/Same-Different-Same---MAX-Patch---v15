@@ -102,13 +102,9 @@ The second line sends input 1 to output 3 at -6 dB. The full list is in the main
 - **Number of rooms:** QUAD is built for four.
 
 ## Credits
-
 Concept and design by **Parsa Ferdowsi**. The patch was built with help from Claude (Anthropic).
-
-Based on *Quad* by Samuel Beckett. This is an independent project, not connected with or endorsed by the Beckett Estate.
 
 ## License
 
 The patch is released under the [MIT License](LICENSE).
 
-The license does not cover Beckett's work. The plan of courses inside `io16.quad.js` follows the movement plan of *Quad*, and no rights to that work or to its performance are given here.
