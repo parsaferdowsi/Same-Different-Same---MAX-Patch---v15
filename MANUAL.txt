@@ -1,0 +1,97 @@
+io16 v15  -  Same Different Same  -  MANUAL
+Open io16_v15.maxpat. Seven tabs: MIXER, QUAD, LIBRARY, DELAY, PROCESS, SPACES, MAP. The sound keeps going when you change tabs.
+Never have two versions of io16 open at the same time: they use the same names for their sounds.
+SPACES needs the free package "HISSTools Impulse Response Toolbox" (Max > File > Show Package Manager).
+
+When the patch opens these are always off: outputs, MUTE, RECORD, PLAY, QUAD, DELAY, the three processes, the two spaces.
+Everything that plays goes through the output gains and limiters of the MIXER.
+In every tab: drag a box or slider to change it, double-click a slider for its first value.
+
+MIXER
+  Inputs, Outputs      drag up or down in the box: 1 to 16 of each.
+  a name               click it, type the new one in the Name field, press Return.
+                       A name that begins with A, B, C or D and a space gets the colour of that room.
+  a cell               drag: how much of that input goes to that output. Click: off and on. Double-click: 0 dB.
+  P1 P2 P3             the three processes, as three more inputs.
+  S1 S2                the two spaces, as two more inputs.
+  red corner           this mic plays in its own room: watch for feedback.
+  limit                a limiter for that output, only if you want it. "limit all" sets every output.
+  listen               that sound alone in the headphones; several at once are spread from left to right.
+  RECORD               one WAV per input (raw) and per output (as it leaves), in the folder "recordings".
+
+QUAD
+  Plan                 which sounds play in which course. Click to add or take out. Beckett's plan is the start.
+  Course               click a number to open that course. Click a room to send that sound to the next room;
+                       the sound that was there changes places with it, so two sounds never share a room.
+  START PAUSE STOP     every move is recorded and played in the next room, from one speaker of that room.
+  Where each sound goes in course N
+                       the eight moves of the open course. Each box: the room, and the speaker that plays the sound there.
+                       The speakers are drawn by chance when a course comes, so you see them before they happen.
+  random / map         for every room. random: one speaker by chance, among those marked under "out".
+                       map: the sound plays where the letter of that room (A B C D) is on the MAP.
+  equally loud         brings quiet recordings up to one loudness, but never more than "boost at most".
+  by hand              record one room to the library yourself, and play it back.
+  Every recording is saved in the folder "library".
+
+LIBRARY
+  Click a sound, then "load" on a player. Or drop any sound file at the bottom of the list.
+  RANDOM               random sounds in the four players, each to one random output.
+  the waveform         drag over it: only that part plays, and only that part is black.
+  jump about           jumps to a random place, as often as the box says.
+
+DELAY
+  A block is one echo. Drag it up or down: another output. Left or right: another time.
+  RANDOM outputs, RANDOM times, and "new outputs every round".
+  Careful with feedback above 70 %, when a voice listens to a mic in a room where its echoes play.
+
+PROCESS
+  Turn one on here, then open its column (P1, P2, P3) in the MIXER to send it somewhere.
+  Grains               each grain goes to one random output among those you open in column P3.
+
+SPACES    a space is an impulse response: the sound of a room, kept as a file in the folder "spaces"
+  Use one              click it in the list, "load" in Space 1 or 2, choose what goes in, turn it on,
+                       then open column S1 or S2 in the MIXER, or put S1 or S2 on the MAP.
+  length, level        shorten the ringing; how loud it is.
+  Any file             drop an impulse response, a clap or a balloon pop at the bottom of the list.
+  Make one here        choose the speaker, the mic input and how long the room rings. audio and outputs must be on.
+                       MEASURE counts down 5 seconds, plays the sweep and records it. Click again, or MUTE, to stop.
+                       Start at -30 dB and go up: the sweep is loud and reaches high notes. Keep the room quiet.
+                       Turn the other sounds off first: only the mic you chose is recorded, but it hears everything.
+  Make one elsewhere   "show the sweep file" opens the folder "sweep". Play sweep_10s.wav (the same seconds as in the box)
+                       on a speaker in that space, record all of it with any recorder, then drop the recording in.
+                       Use WAV or AIFF, and switch off automatic level and noise reduction on the recorder.
+  A space made from a mic of room A, sent back to room A, can feed back: the red warning counts it too.
+
+MAP
+  In front             one kind of sound is clear, the others are faint: all, QUAD, Library, Delay, Live, Processes and spaces.
+  coloured disc        a sound of QUAD, beside the speaker that plays it. At a move it travels to the next room with a short trail.
+                       A red dot on it: it is being recorded.
+  diamond              a library player. Black and pulsing while it plays. Not on the map? Then it stands beside its first output.
+  ring that grows      an echo of the DELAY coming out of that speaker.
+  empty circle         a live input.      black square   a process or a space.
+  speaker squares      fill with what really leaves the output. Drag a square to move that speaker.
+  The map only moves while this tab is open.
+  To place a sound     click its number, then drag it into a room: the speakers near it play it.
+  P3                   the grains fall around it: near speakers get more of them.
+  A B C D              the QUAD playback of that room. The room's button in QUAD then says "map".
+  A red ring means this mic is in its own room.
+
+Settings save themselves in io16.json, two seconds after a change.
+
+WITH THE QU-16
+  Headphones use outputs 13 and 14. If you set more than 12 outputs, move the headphones or leave 13 and 14 empty.
+  Inputs 11 to 16 may carry io16's own outputs coming back from the desk: sending them to speakers makes a loop.
+
+LOOKING INSIDE
+  Click the presentation button at the bottom of the window: the patch is a picture of the sound. Inputs at the left,
+  the units in the middle, the outputs at the right, and every cord is sound.
+  "open" beside a unit opens it in its own window. If a button does nothing: unlock the patch, right-click the unit,
+  Object > New View. That window also has a presentation button: click it to see the cords.
+  Boxes with "io16." in their name open with a double-click. The .js file with the same name draws a screen and decides.
+  Colours and font are at the top of io16.look.js. Messages you can send from other patches are listed in io16_v15.maxpat.
+
+SLEEPING
+  What is off is asleep: Max calculates nothing in it. That goes for each QUAD sound, each library player, each delay voice,
+  each process, each space, the test tones and the recorders. A part wakes by itself when you turn it on,
+  and falls asleep when its sound has faded. You see it in the patch as "route asleep" and "mute~".
+  Max only shows the CPU while audio is on (Options > Audio Status).
